@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meta Tag Generator</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #111;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .container {
+        margin-top: 40px;
+        background: #1e1e1e;
+        padding: 25px;
+        width: 90%;
+        max-width: 550px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+
+    input, textarea, button {
+        width: 90%;
+        margin: 10px auto;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        font-size: 15px;
+        display: block;
+    }
+
+    textarea {
+        height: 120px;
+        resize: none;
+    }
+
+    button {
+        cursor: pointer;
+        font-weight: bold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        background: #ff9800;
+        color: #000;
+    }
+
+    button:hover {
+        background: #ffa726;
+    }
+
+    #copyBtn, #downloadBtn {
+        display: none;
+        background: #03a9f4;
+    }
+
+    #sampleBtn { background: #9c27b0; color: #fff; }
+
+    .footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        padding: 10px 0;
+        font-size: 18px;
+        text-align: center;
+        white-space: nowrap;
+        background: #222;
+    }
+
+    .sliderText {
+        display: inline-block;
+        animation: slide 8s linear infinite;
+        background: linear-gradient(90deg, red, yellow, green, cyan, blue, violet);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: bold;
+    }
+
+    @keyframes slide {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+    }
+
+    .dark-toggle {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        cursor: pointer;
+        font-size: 24px;
+    }
+</style>
+</head>
+<body>
+
+<div class="dark-toggle" id="themeToggle" onclick="toggleDark()">🌙</div>
+
+<div class="container">
+    <input type="text" id="title" placeholder="Page Title" />
+    <input type="text" id="description" placeholder="Page Description" />
+    <input type="text" id="keywords" placeholder="Keywords (comma separated)" />
+    <input type="text" id="author" placeholder="Author Name" />
+
+    <button onclick="generateMeta()">⚙️ Generate Meta Tags</button>
+    <button id="sampleBtn" onclick="loadSample()">📌 Sample</button>
+
+    <textarea id="output" placeholder="Generated meta tags will appear here..."></textarea>
+
+    <button id="copyBtn" onclick="copyMeta()">📋 Copy</button>
+    <a id="downloadBtn" download="meta-tags.html"><button>⬇️ Download</button></a>
+</div>
+
+<div class="footer">
+    <span class="sliderText">If there is any fault in any tool please let us know</span>
+</div>
+
+<script>
+function toggleDark(){
+    const toggle = document.getElementById('themeToggle');
+    document.body.classList.toggle('light');
+
+    if(document.body.classList.contains('light')){
+        document.body.style.background = '#fff';
+        document.body.style.color = '#000';
+        toggle.textContent = '☀️';
+    } else {
+        document.body.style.background = '#111';
+        document.body.style.color = '#fff';
+        toggle.textContent = '🌙';
+    }
+}
+
+function generateMeta(){
+    const title = document.getElementById("title").value;
+    const desc = document.getElementById("description").value;
+    const keywords = document.getElementById("keywords").value;
+    const author = document.getElementById("author").value;
+
+    const meta = `<!-- Meta Tags Generated -->\n<title>${title}</title>\n<meta name="description" content="${desc}">\n<meta name="keywords" content="${keywords}">\n<meta name="author" content="${author}">`;
+
+    document.getElementById("output").value = meta;
+    document.getElementById("copyBtn").style.display = "block";
+    document.getElementById("downloadBtn").style.display = "block";
+
+    const blob = new Blob([meta], { type: "text/html" });
+    document.getElementById("downloadBtn").href = URL.createObjectURL(blob);
+}
+
+function copyMeta(){
+    const text = document.getElementById("output");
+    text.select();
+    document.execCommand("copy");
+    alert("Copied to clipboard!");
+}
+
+function loadSample(){
+    document.getElementById("title").value = "My Awesome Website";
+    document.getElementById("description").value = "This is a sample website description for SEO meta tags.";
+    document.getElementById("keywords").value = "sample, website, SEO, meta tags";
+    document.getElementById("author").value = "John Doe";
+}
+</script>
+</body>
+</html>
